@@ -2,8 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MegaBunny">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-512.png">
+<style>html{position:fixed;inset:0;width:100%;height:100%;overflow:hidden}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
 <title>MegaBunny</title>
@@ -17,31 +25,31 @@
   --pixel: 'Press Start 2P', ui-monospace, 'Courier New', monospace;
   color-scheme: dark;
 }
-html, body { height: 100%; }
+html, body { height: 100%; overscroll-behavior: none; touch-action: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { background: var(--bg); color: var(--ink); font-family: var(--pixel); display: flex; flex-direction: column; overflow: hidden;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); box-sizing: border-box;
-  -webkit-user-select: none; user-select: none; touch-action: none; }
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 #stage { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
 #game { display: block; image-rendering: pixelated; image-rendering: crisp-edges; background: var(--bg); outline: none; }
 #touch { position: absolute; inset: 0; pointer-events: none; }
 #touch button, #stick { pointer-events: auto; font-family: var(--pixel); touch-action: none; -webkit-tap-highlight-color: transparent; }
-#stick { position: absolute; left: 12px; bottom: 18px; width: 104px; height: 104px; border-radius: 52px; background: rgba(0, 0, 0, 0.35); border: 3px solid rgba(252, 252, 252, 0.9); display: flex; align-items: center; justify-content: center; padding: 0; }
+#stick { position: absolute; left: 22px; bottom: 30px; width: 104px; height: 104px; border-radius: 52px; background: rgba(0, 0, 0, 0.35); border: 3px solid rgba(252, 252, 252, 0.9); display: flex; align-items: center; justify-content: center; padding: 0; }
 #knob { width: 46px; height: 46px; border-radius: 23px; background: rgba(252, 252, 252, 0.92); border: 3px solid #000000; box-sizing: border-box; }
 .pad { position: absolute; border-radius: 50%; border: 3px solid #000000; box-shadow: 0 0 0 2px var(--ink); color: var(--ink); padding: 0; }
-.pad:active { transform: scale(0.93); }
-#b-fire { right: 80px; bottom: 22px; width: 56px; height: 56px; font-size: 9px; background: rgba(168, 0, 32, 0.9); }
-#b-jump { right: 12px; bottom: 22px; width: 56px; height: 56px; font-size: 9px; background: rgba(168, 0, 32, 0.9); }
-#b-super { right: 49px; bottom: 86px; width: 50px; height: 50px; font-size: 8px; background: rgba(88, 216, 84, 0.9); color: #000000; }
-#b-wpn { right: 116px; bottom: 86px; width: 44px; height: 44px; font-size: 8px; background: rgba(0, 88, 248, 0.9); }
+.pad.on { transform: scale(0.92); filter: brightness(1.35); }
+#b-fire { right: 86px; bottom: 32px; width: 56px; height: 56px; font-size: 9px; background: rgba(168, 0, 32, 0.9); }
+#b-jump { right: 18px; bottom: 32px; width: 56px; height: 56px; font-size: 9px; background: rgba(168, 0, 32, 0.9); }
+#b-super { right: 55px; bottom: 96px; width: 50px; height: 50px; font-size: 8px; background: rgba(88, 216, 84, 0.9); color: #000000; }
+#b-wpn { right: 122px; bottom: 96px; width: 44px; height: 44px; font-size: 8px; background: rgba(0, 88, 248, 0.9); }
 #b-pause { left: 50%; top: 8px; margin-left: -22px; width: 44px; height: 44px; border-radius: 0; background: rgba(0, 0, 0, 0.6); font-size: 10px; }
 #bar { display: flex; align-items: center; justify-content: center; gap: 16px; padding-block: 6px; font-size: 8px; line-height: 1.6; color: var(--dim); flex-wrap: wrap; }
 .chip { font-family: var(--pixel); font-size: 8px; color: var(--ink); background: var(--navy); border: 2px solid var(--ink); padding: 6px 8px; cursor: pointer; }
 .chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-#share { position: fixed; inset: 0; z-index: 5; background: rgba(0, 0, 0, 0.88); display: flex; align-items: center; justify-content: center; overflow: auto; touch-action: auto;
+#share { position: fixed; inset: 0; z-index: 5; background: rgba(0, 0, 0, 0.88); display: flex; align-items: center; justify-content: center; overflow: auto; touch-action: pan-y;
   padding: max(12px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); box-sizing: border-box; }
 #share-card { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 340px; width: 100%; padding: 14px; box-sizing: border-box; background: var(--bg); border: 3px solid var(--ink); box-shadow: 0 0 0 3px var(--blue); }
 #share-card h2 { margin: 0; font-size: 12px; font-weight: 400; color: var(--gold); }
-#share-img { width: min(100%, 48vh); aspect-ratio: 1; image-rendering: pixelated; border: 2px solid var(--blue); -webkit-user-select: auto; user-select: auto; -webkit-touch-callout: default; }
+#share-img { width: min(100%, 48vh); aspect-ratio: 1; image-rendering: pixelated; border: 2px solid var(--blue); -webkit-user-select: auto; user-select: auto; -webkit-touch-callout: default; touch-action: auto; }
 #share-note { margin: 0; font-size: 8px; line-height: 1.7; color: var(--dim); text-align: center; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
 #share-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 a.chip { text-decoration: none; display: inline-block; }
@@ -77,6 +85,7 @@ a.chip { text-decoration: none; display: inline-block; }
 <div id="bar">
   <span id="keys">ARROWS MOVE · Z JUMP · SPACE FIRE · SHIFT SUPER · A/S BLASTER · ESC MENU</span>
   <button id="menu" class="chip" type="button">MENU</button>
+  <button id="full" class="chip" type="button" hidden>FULL SCREEN</button>
   <button id="sound" class="chip" type="button" aria-pressed="true">SOUND ON</button>
 </div>
 <script>
@@ -108,34 +117,69 @@ addEventListener('keydown', (e) => {
   if (!e.repeat) press(a);
 });
 addEventListener('keyup', (e) => { const a = KEYMAP[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (a) release(a); });
-addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+addEventListener('blur', () => autoPause());
 
-// touch: joystick + buttons
+// touch: while playing, the whole screen is the controller, so a near miss still counts and nothing is left over for the browser to act on.
+// Left side = joystick (it jumps to the thumb when the thumb lands off it). Right side = whichever button is nearest.
 function showTouch() { if (!coarse) { coarse = true; resize(); } touchUI.hidden = mode !== 'game'; }
 addEventListener('touchstart', showTouch, { passive: true });
-const stick = document.getElementById('stick'), knob = document.getElementById('knob');
-let stickId = null;
+const stick = document.getElementById('stick'), knob = document.getElementById('knob'), pauseBtn = document.getElementById('b-pause');
+const pads = [...document.querySelectorAll('#touch [data-act]')].filter((b) => b !== pauseBtn);
+const held = new Map();        // pointer id -> the button it is holding down
+let stickId = null, stickC = null, stickHome = null;
+const freeTouch = (t) => !!(t && t.closest && t.closest('#share, .chip'));   // real page buttons and the share dialog keep normal browser behaviour
 function stickMove(e) {
-  const r = stick.getBoundingClientRect();
-  let dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-  const m = Math.hypot(dx, dy), max = r.width / 2 - 14;
-  if (m > max) { dx *= max / m; dy *= max / m; }
-  knob.style.transform = `translate(${dx}px, ${dy}px)`;
+  let dx = e.clientX - stickC.x, dy = e.clientY - stickC.y, m = Math.hypot(dx, dy);
+  const max = 38, lead = 60;
+  if (m > lead) { stickC.x += dx * (1 - lead / m); stickC.y += dy * (1 - lead / m); dx *= lead / m; dy *= lead / m; m = lead; }   // a thumb that wanders drags the stick along
+  stick.style.transform = `translate(${stickC.x - stickHome.x}px, ${stickC.y - stickHome.y}px)`;
+  const k = m > max ? max / m : 1;
+  knob.style.transform = `translate(${dx * k}px, ${dy * k}px)`;
   const dead = 12;
   dx < -dead ? press('left') : release('left');
   dx > dead ? press('right') : release('right');
   dy < -dead * 1.6 ? press('climb') : release('climb');
   dy > dead * 1.6 ? press('down') : release('down');
 }
-stick.addEventListener('pointerdown', (e) => { stickId = e.pointerId; stick.setPointerCapture(e.pointerId); stickMove(e); e.preventDefault(); });
-stick.addEventListener('pointermove', (e) => { if (e.pointerId === stickId) stickMove(e); });
-function stickEnd(e) { if (e.pointerId !== stickId) return; stickId = null; knob.style.transform = ''; ['left', 'right', 'climb', 'down'].forEach(release); }
-stick.addEventListener('pointerup', stickEnd); stick.addEventListener('pointercancel', stickEnd);
-for (const b of document.querySelectorAll('[data-act]')) {
-  const a = b.dataset.act;
-  b.addEventListener('pointerdown', (e) => { b.setPointerCapture(e.pointerId); press(a); e.preventDefault(); });
-  b.addEventListener('pointerup', () => release(a)); b.addEventListener('pointercancel', () => release(a));
+function stickEnd() { stickId = null; stick.style.transform = ''; knob.style.transform = ''; ['left', 'right', 'climb', 'down'].forEach(release); }
+function padNear(x, y) {       // the closest button, as long as the touch is within a thumb's width of it
+  let best = null, bd = 90;
+  for (const b of pads) { const r = b.getBoundingClientRect(), d = Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)) - r.width / 2; if (d < bd) { bd = d; best = b; } }
+  return best;
 }
+function padDown(id, b) { held.set(id, b); b.classList.add('on'); press(b.dataset.act); }
+function padUp(id) { const b = held.get(id); if (!b) return; held.delete(id); if (![...held.values()].includes(b)) { b.classList.remove('on'); release(b.dataset.act); } }
+function dropTouches() { if (stickId !== null) stickEnd(); for (const id of [...held.keys()]) padUp(id); }
+document.addEventListener('pointerdown', (e) => {
+  if (touchUI.hidden || freeTouch(e.target) || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  const x = e.clientX, y = e.clientY, pr = pauseBtn.getBoundingClientRect();
+  if (x > pr.left - 12 && x < pr.right + 12 && y > pr.top - 12 && y < pr.bottom + 12) { padDown(e.pointerId, pauseBtn); return; }
+  if (paused) return;          // the pause menu is tapped on the game picture itself
+  const sr = stage.getBoundingClientRect();
+  if (x < sr.left + sr.width * 0.45) {
+    if (stickId !== null) return;
+    const r = stick.getBoundingClientRect();
+    stickHome = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    stickC = Math.hypot(x - stickHome.x, y - stickHome.y) <= r.width / 2 + 8 ? { x: stickHome.x, y: stickHome.y } : { x, y };
+    stickId = e.pointerId; stickMove(e);
+  } else { const b = padNear(x, y); if (b) padDown(e.pointerId, b); }
+});
+document.addEventListener('pointermove', (e) => { if (e.pointerId === stickId) stickMove(e); });
+function pointerEnd(e) { if (e.pointerId === stickId) stickEnd(); padUp(e.pointerId); }
+document.addEventListener('pointerup', pointerEnd); document.addEventListener('pointercancel', pointerEnd);
+
+// keep the browser out of the game: no double-tap or pinch zoom, no scrolling or pull-to-refresh, no long-press menus or text selection
+for (const ev of ['touchstart', 'touchmove', 'touchend']) {
+  document.addEventListener(ev, (e) => { if (ev === 'touchend') { unlockAudio(); armTrap(); } if (e.cancelable && !freeTouch(e.target)) e.preventDefault(); }, { passive: false });
+}
+for (const ev of ['gesturestart', 'gesturechange', 'gestureend', 'dblclick', 'dragstart']) document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+for (const ev of ['contextmenu', 'selectstart']) document.addEventListener(ev, (e) => { const t = e.target.nodeType === 1 ? e.target : e.target.parentElement; if (!(t && t.closest('#share'))) e.preventDefault(); });
+addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });      // trackpad pinch
+// a back swipe from the screen edge pauses the game instead of leaving the page (only when the game is the whole page, on touch devices)
+let isTop = false, trapArmed = false;
+try { isTop = window.top === window.self; } catch (e) { isTop = false; }
+function armTrap() { if (!isTop || trapArmed || !coarse) return; try { history.pushState({ mb: 1 }, ''); trapArmed = true; } catch (e) { trapArmed = true; } }
+addEventListener('popstate', () => { trapArmed = false; autoPause(); });
 let tap = null;   // last tap on the canvas, in canvas pixels
 cv.addEventListener('pointerdown', (e) => {
   const r = cv.getBoundingClientRect();
@@ -184,7 +228,7 @@ function music(kind, tr = 0, bpm = 0) {
   if (!kind) return;
   const s = SONGS[kind], ms = 60000 / (bpm || s.bpm) / 2, k = Math.pow(2, tr / 12);
   musicTimer = setInterval(() => {
-    if (!ac || muted || paused) return;
+    if (!ac || muted || paused || document.hidden) return;
     const i = musicStep++ % s.lead.length;
     if (s.lead[i]) tone(stepFreq(s.lead[i], 220 * k), ms / 1000 * 0.9, 'square', 0.025);
     if (s.bass[i]) tone(stepFreq(s.bass[i], 55 * k), ms / 1000 * 0.9, 'triangle', 0.07);
@@ -1015,6 +1059,25 @@ function resize() {
   if (barEl.hidden !== hideBar) { barEl.hidden = hideBar; requestAnimationFrame(resize); }
 }
 addEventListener('resize', resize);
+// leaving the page (home swipe, app switch, a call, another tab) pauses the game and lets go of every control
+function autoPause() {
+  for (const k in keys) keys[k] = false; dropTouches();
+  if ((scene === 'level' || scene === 'boss') && !paused) { paused = true; menu = 0; }
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) { autoPause(); if (ac && ac.state === 'running') ac.suspend(); } else if (ac && ac.state === 'suspended') ac.resume().catch(() => {}); });
+addEventListener('pagehide', () => autoPause());
+// full screen, where the browser offers it (not iPhone; iPad's version drops out when it sees fast tapping, so it is left off there too)
+const fullBtn = document.getElementById('full'), iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (document.fullscreenEnabled && !iOS) {
+  fullBtn.hidden = false;
+  fullBtn.addEventListener('click', () => {
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    const p = document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+    if (p && p.then) p.then(() => { try { const l = screen.orientation.lock('landscape'); if (l && l.catch) l.catch(() => {}); } catch (e) { /* not every device can lock rotation */ } }, () => {});
+    cv.focus();
+  });
+  document.addEventListener('fullscreenchange', () => { fullBtn.textContent = document.fullscreenElement ? 'EXIT FULL SCREEN' : 'FULL SCREEN'; resize(); });
+}
 if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
 
 // ------------------------------------------------------------------ main loop, fixed 60 steps a second
@@ -1036,7 +1099,7 @@ function start() {
   setMode('ui'); go('title'); cv.focus();
   last = performance.now(); requestAnimationFrame(tick);
 }
-window.__mb = { go, G, newGame, verify, endRun, scores: () => scores, shareCard, state: () => ({ scene, st, P, boss, cam, VW, VH, dead, enemies: enemies.length, eshots: eshots.length, door: world && world.doorX }), press, release, set: (o) => Object.assign(P, o), setBoss: (o) => Object.assign(boss, o) };
+window.__mb = { autoPause, paused: () => paused, keys, go, G, newGame, verify, endRun, scores: () => scores, shareCard, state: () => ({ scene, st, P, boss, cam, VW, VH, dead, enemies: enemies.length, eshots: eshots.length, door: world && world.doorX }), press, release, set: (o) => Object.assign(P, o), setBoss: (o) => Object.assign(boss, o) };
 Promise.all(Object.entries(ASSETS).map(([k, src]) => new Promise((res, rej) => { const i = new Image(); i.onload = () => { img[k] = i; res(); }; i.onerror = rej; i.src = src; })))
   .then(start, () => { document.getElementById('err').hidden = false; });
 })();
